@@ -171,6 +171,7 @@
             : '<button class="btn btn-primary" id="pdp-add">' + I.cart + " أضف إلى السلة</button>" +
               '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + A.waLink("مرحبًا، أرغب بطلب: " + p.name + " (" + p.weight + ") — " + money(p.price)) + '">' + I.wa + " اطلب عبر واتساب</a>") +
         "</div>" +
+        '<p class="pdp-ship">' + I.truck + " " + esc(S.shippingNote) + "</p>" +
         '<ul class="pdp-trust">' +
           "<li>" + I.shield + " شهادتا ISO 22000 و ISO 9001</li>" +
           "<li>" + I.flask + " فحص مخبري لكل دفعة</li>" +
