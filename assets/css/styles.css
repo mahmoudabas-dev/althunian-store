@@ -238,7 +238,7 @@ ul{margin:0;padding:0;list-style:none}
 .f-pay span{border:1px solid rgba(239,227,206,.25);border-radius:8px;padding:4px 9px;font-size:.72rem}
 
 /* ---------- زر واتساب العائم ---------- */
-.fab{position:fixed;bottom:22px;left:22px;z-index:80;display:inline-flex;align-items:center;gap:9px;background:#1f9d55;color:#fff;border-radius:999px;padding:12px 18px;font-weight:600;font-size:.9rem;box-shadow:0 12px 28px rgba(31,157,85,.35);transition:transform .18s}
+.fab{position:fixed;bottom:22px;left:22px;z-index:80;display:inline-flex;align-items:center;gap:9px;background:#17864a;color:#fff;border-radius:999px;padding:12px 18px;font-weight:600;font-size:.9rem;box-shadow:0 12px 28px rgba(23,134,74,.35);transition:transform .18s}
 .fab:hover{transform:translateY(-2px)}
 .fab svg{width:20px;height:20px}
 body[data-page="cart"] .fab,body[data-page="product"] .fab{display:none}
