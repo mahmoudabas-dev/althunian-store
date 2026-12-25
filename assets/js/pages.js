@@ -207,10 +207,13 @@
 
     var ld = document.createElement("script");
     ld.type = "application/ld+json";
+    var canonEl = document.querySelector('link[rel="canonical"]');
+    var ldBase = canonEl ? canonEl.href.replace(/[^/]+$/, "") : location.origin + location.pathname.replace(/[^/]+$/, "");
     ld.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "Product", name: p.name,
       description: p.short, brand: { "@type": "Brand", name: S.brand },
-      image: p.img ? location.origin + location.pathname.replace(/[^/]+$/, "") + A.imgPath(p) : undefined,
+      url: canonEl ? canonEl.href : undefined,
+      image: p.img ? ldBase + A.imgPath(p) : undefined,
       offers: A.hasPrice(p) ? { "@type": "Offer", priceCurrency: "SAR", price: p.price,
         availability: p.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock" } : undefined
     });
@@ -251,17 +254,7 @@
       }).join("");
       root.innerHTML =
         '<div class="cart-list">' + rows + "</div>" +
-        '<div class="summary"><h2>ملخص الطلب</h2>' +
-          '<div class="sum-row"><span>عدد العبوات</span><span>' + A.cartCount() + "</span></div>" +
-          '<div class="sum-row"><span>المجموع</span><span>' + money(total) + "</span></div>" +
-          '<div class="sum-row"><span>التوصيل</span><span>يُحدَّد عند التأكيد</span></div>' +
-          '<div class="sum-row total"><span>الإجمالي</span><span>' + money(total) + "</span></div>" +
-          '<div class="hint">' + esc(S.vatNote) + "</div>" +
-          '<p class="hint" style="margin-top:8px">لا يتم الدفع على الموقع. يُرسل الطلب عبر واتساب لمراجعة التفاصيل والتأكيد، ثم يُتَّفق على طريقة الدفع والتوصيل.</p>' +
-          '<a class="btn btn-wa btn-block" id="checkout">' + I.wa + " إتمام الطلب عبر واتساب</a>" +
-          '<a class="btn btn-ghost btn-block" href="shop.html" style="margin-top:8px">متابعة التسوق</a>' +
-        "</div>" +
-        '<div class="checkout-form" style="grid-column:1/-1">' +
+        '<div class="checkout-form">' +
           '<h2 style="font-size:1.25rem;margin-bottom:6px">بيانات التوصيل</h2>' +
           '<p style="font-size:.88rem;color:var(--muted);margin-bottom:14px">نرسل الطلب عبر واتساب مع بياناتك، ويؤكّد الفريق السعر النهائي وخيار التوصيل. لا يُخصم أي مبلغ الآن.</p>' +
           '<div class="form-grid">' +
@@ -271,7 +264,17 @@
             field("district", "الحي", "text", "مثال: الملقا") +
             field("address", "العنوان التفصيلي", "text", "الشارع، رقم المبنى", true) +
             field("notes", "ملاحظات على الطلب (اختياري)", "text", "", true) +
-          "</div></div>";
+          "</div></div>" +
+        '<div class="summary"><h2>ملخص الطلب</h2>' +
+          '<div class="sum-row"><span>عدد العبوات</span><span>' + A.cartCount() + "</span></div>" +
+          '<div class="sum-row"><span>المجموع</span><span>' + money(total) + "</span></div>" +
+          '<div class="sum-row"><span>التوصيل</span><span>يُحدَّد عند التأكيد</span></div>' +
+          '<div class="sum-row total"><span>الإجمالي</span><span>' + money(total) + "</span></div>" +
+          '<div class="hint">' + esc(S.vatNote) + "</div>" +
+          '<p class="hint" style="margin-top:8px">لا يتم الدفع على الموقع. يُرسل الطلب عبر واتساب لمراجعة التفاصيل والتأكيد، ثم يُتَّفق على طريقة الدفع والتوصيل.</p>' +
+          '<a class="btn btn-ghost btn-block" href="shop.html" style="margin-top:16px">متابعة التسوق</a>' +
+          '<button type="button" class="btn btn-wa btn-block" id="checkout">' + I.wa + " إتمام الطلب عبر واتساب</button>" +
+        "</div>";
       bind();
     }
     function field(id, label, type, ph, full) {

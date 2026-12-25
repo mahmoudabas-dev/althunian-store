@@ -310,7 +310,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 .empty svg{margin:0 auto 12px;color:var(--line)}
 
 /* ---------- السلة ---------- */
-.cart-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:26px;align-items:start;padding:36px 0 20px}
+.cart-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:start;padding:36px 0 20px;max-width:760px;margin:0 auto}
 .cart-list{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
 .cart-row{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto 36px;gap:16px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
 .cart-row:last-child{border-bottom:0}
@@ -321,7 +321,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 .cart-row .line-total{font-weight:600;min-width:80px;text-align:center}
 .cart-remove{background:none;border:0;color:var(--muted);cursor:pointer;padding:8px;border-radius:8px}
 .cart-remove:hover{color:var(--red);background:rgba(164,64,47,.08)}
-.summary{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;position:sticky;top:96px}
+.summary{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;position:static}
 .summary h2{font-size:1.25rem;margin-bottom:14px}
 .sum-row{display:flex;justify-content:space-between;font-size:.92rem;color:var(--ink-2);padding:7px 0}
 .sum-row.total{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;font-size:1.08rem;font-weight:600;color:var(--ink)}
@@ -456,3 +456,14 @@ picture{display:contents}
 /* keep the footer credit line clear of the floating WhatsApp button */
 @media(min-width:901px){.f-bottom{padding-left:190px}}
 @media(max-width:900px){.site-footer .f-bottom{padding-bottom:72px}}
+
+/* cart row: the picture wrapper must occupy the image cell, not sit beside it */
+.cart-row picture{display:block;width:88px;height:88px}
+@media(max-width:720px){
+  .cart-row picture{width:64px;height:64px}
+  .cart-row .line-total{display:none}
+}
+
+/* footer credit link: looks identical to the plain credit, keyboard focus stays visible */
+.f-credit a{color:inherit;text-decoration:none}
+.f-credit a:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:4px}

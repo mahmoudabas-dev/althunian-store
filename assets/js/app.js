@@ -159,7 +159,7 @@
         "</div>" +
         '<div class="f-bottom"><span>© ' + new Date().getFullYear() + " " + esc(S.brand) + " — جميع الحقوق محفوظة.</span>" +
           '<span class="f-pay"><span>مدى</span><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>الدفع عند الاستلام</span></span>' +
-          '<span class="f-credit">Designed by <b>TED WEB</b></span>' +
+          '<span class="f-credit">Designed by <a href="https://mahmoudabas-dev.github.io/" target="_blank" rel="noopener noreferrer" aria-label="TED WEB"><b>TED WEB</b></a></span>' +
         "</div>" +
       "</div></footer>";
   }
