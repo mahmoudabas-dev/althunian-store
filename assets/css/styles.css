@@ -437,3 +437,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 .f-credit{font-size:.72rem;letter-spacing:.02em;color:rgba(239,227,206,.42);white-space:nowrap}
 .f-credit b{font-weight:600;color:rgba(239,227,206,.62);letter-spacing:.06em}
 .f-credit:hover b{color:var(--gold-l)}
+
+/* ---------- بطاقات: ارتفاع ثابت للأسماء الطويلة ومساحة لمس أكبر ---------- */
+.p-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3rem}
+.p-add{width:44px;height:44px}
+@media (max-width:640px){.p-add{width:42px;height:42px}}

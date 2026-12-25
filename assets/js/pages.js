@@ -73,6 +73,7 @@
       $("#home-story").innerHTML = '<img src="assets/img/products/samr.jpg" alt="عبوة عسل السمر من مناحل الثنيان">';
     }
     if ($("#home-count")) { $("#home-count").textContent = P.length; }
+    if ($("#stat-products")) { $("#stat-products").textContent = P.length; }
   }
 
   /* ---------------- المتجر ---------------- */
