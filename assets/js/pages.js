@@ -53,7 +53,7 @@
     var hero = A.byId("sider-saudi");
     if ($("#hero-shot") && hero) {
       $("#hero-shot").innerHTML =
-        '<img src="' + A.imgPath(hero) + '" alt="' + esc(hero.name) + '" width="1000" height="1000" fetchpriority="high" decoding="async">' +
+        A.pic(A.imgPath(hero), esc(hero.name), ' width="1000" height="1000" fetchpriority="high" decoding="async"') +
         '<span class="hero-tag">' + I.shield + " فحص مخبري لكل دفعة</span>" +
         '<div class="hero-price"><small>' + esc(hero.name) + " · " + esc(hero.weight) + "</small><b>" + money(hero.price) + "</b></div>" +
         '<span class="hero-note">' + I.check + " عبوة زجاجية محكمة</span>";
@@ -61,7 +61,7 @@
     if ($("#home-cats")) {
       $("#home-cats").innerHTML = C.map(function (c) {
         return '<a class="cat-card" href="' + A.catHref(c) + '">' +
-          '<img src="assets/img/products/' + c.img + '-card.jpg" alt="' + esc(c.name) + '" width="520" height="520" loading="lazy" decoding="async">' +
+          A.pic("assets/img/products/" + c.img + "-card.jpg", esc(c.name), ' width="520" height="520" loading="lazy" decoding="async"') +
           '<div class="cat-body"><h3>' + esc(c.name) + "</h3><p>" + esc(c.desc) + "</p>" +
           '<span class="go">تسوّق القسم ' + I.arrow + "</span></div></a>";
       }).join("");
@@ -133,7 +133,7 @@
     var p = A.byId(pid) || P[0];
     document.title = p.name + " | " + S.brand;
     var media = p.img
-      ? '<div class="pdp-shot"><img id="pdp-img" src="' + A.imgPath(p) + '" alt="' + esc(p.name) + '" width="1000" height="1000"></div>' +
+      ? '<div class="pdp-shot">' + A.pic(A.imgPath(p), esc(p.name), ' id="pdp-img" width="1000" height="1000"') + "</div>" +
         ((p.gallery && p.gallery.length > 1)
           ? '<div class="pdp-thumbs">' + p.gallery.map(function (g, i) {
               var full = "assets/img/products/" + g, thumb = full.replace(/\.(jpe?g|png|webp)$/i, "-card.jpg");
@@ -240,7 +240,7 @@
       }
       var rows = lines.map(function (l) {
         return '<div class="cart-row">' +
-          (l.p.img ? '<img src="' + A.imgPath(l.p, true) + '" alt="' + esc(l.p.name) + '">' : '<div class="ph">' + I.jar + "</div>") +
+          (l.p.img ? A.pic(A.imgPath(l.p, true), esc(l.p.name), ' width="80" height="80" loading="lazy" decoding="async"') : '<div class="ph">' + I.jar + "</div>") +
           "<div><h3>" + esc(l.p.name) + '</h3><div class="meta">' + esc(l.p.weight) + " · " + money(l.p.price) + " للعبوة</div></div>" +
           '<div class="qty"><button data-minus="' + l.p.id + '" aria-label="تقليل">' + I.minus + '</button>' +
             '<input type="text" value="' + l.qty + '" data-qty="' + l.p.id + '" aria-label="الكمية" inputmode="numeric">' +
@@ -276,7 +276,7 @@
     }
     function field(id, label, type, ph, full) {
       return '<div class="field' + (full ? " full" : "") + '" id="f-' + id + '"><label for="' + id + '">' + label + "</label>" +
-        '<input id="' + id + '" type="' + type + '" placeholder="' + ph + '"><span class="err">هذا الحقل مطلوب</span></div>';
+        '<input id="' + id + '" type="' + type + '" placeholder="' + ph + '" aria-describedby="e-' + id + '"><span class="err" id="e-' + id + '">هذا الحقل مطلوب</span></div>';
     }
     function bind() {
       $$("[data-plus]").forEach(function (b) { b.onclick = function () { var id = b.getAttribute("data-plus"); var l = A.cartLines().filter(function (x) { return x.p.id === id; })[0]; A.setQty(id, l.qty + 1); draw(); }; });
@@ -291,7 +291,9 @@
         need.forEach(function (id) {
           var f = $("#f-" + id), v = $("#" + id).value.trim();
           var bad = !v || (id === "phone" && !/^0?5\d{8}$/.test(v.replace(/\s|-/g, "")));
-          f.classList.toggle("invalid", bad); if (bad) ok = false;
+          f.classList.toggle("invalid", bad);
+          $("#" + id).setAttribute("aria-invalid", bad ? "true" : "false");
+          if (bad) ok = false;
         });
         if (!ok) { A.toast("أكمل بيانات التوصيل أولًا"); $("#f-name").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
         var lines = A.cartLines();

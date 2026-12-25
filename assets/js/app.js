@@ -84,7 +84,8 @@
   }
 
   function toast(msg) {
-    var t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); }
+    var t = $(".toast");
+    if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); document.body.appendChild(t); }
     t.textContent = msg; t.classList.add("show");
     clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2200);
   }
@@ -174,6 +175,10 @@
 
   function waLink(text) { return "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(text); }
 
+  function webpOf(u) { return u.replace(/\.jpg$/i, ".webp"); }
+  function pic(src, alt, attrs) {
+    return '<picture><source type="image/webp" srcset="' + webpOf(src) + '"><img src="' + src + '" alt="' + alt + '"' + (attrs || "") + "></picture>";
+  }
   /* روابط ثابتة (تُولَّد صفحاتها مسبقًا) — تعمل بلا JavaScript وللزواحف */
   function pdpHref(p) { return "product-" + (p && p.id ? p.id : p) + ".html"; }
   function catHref(c) { return "category-" + (c && c.id ? c.id : c) + ".html"; }
@@ -191,7 +196,7 @@
   }
   function productCard(p) {
     var media = p.img
-      ? '<img src="' + imgPath(p, true) + '" alt="' + esc(p.name) + '" width="520" height="520" loading="lazy" decoding="async">'
+      ? pic(imgPath(p, true), esc(p.name), ' width="520" height="520" loading="lazy" decoding="async"')
       : placeholder(p);
     return '<article class="p-card">' +
       '<a class="p-media" href="' + pdpHref(p) + '">' + media +
@@ -218,5 +223,5 @@
 
   window.APP = { addToCart: addToCart, setQty: setQty, removeItem: removeItem, cartLines: cartLines, cartTotal: cartTotal,
                  cartCount: cartCount, money: money, byId: byId, imgPath: imgPath, placeholder: placeholder,
-                 productCard: productCard, catName: catName, hasPrice: hasPrice, priceText: priceText, waLink: waLink, mapUrl: mapUrl, pdpHref: pdpHref, catHref: catHref, toast: toast, esc: esc, I: I, paintCount: paintCount, buildHeader: buildHeader, buildFooter: buildFooter };
+                 productCard: productCard, catName: catName, hasPrice: hasPrice, priceText: priceText, waLink: waLink, mapUrl: mapUrl, pic: pic, pdpHref: pdpHref, catHref: catHref, toast: toast, esc: esc, I: I, paintCount: paintCount, buildHeader: buildHeader, buildFooter: buildFooter };
 })();
