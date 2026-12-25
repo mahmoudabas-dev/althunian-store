@@ -150,7 +150,7 @@
           '<div><div class="f-title">التسوق</div><ul class="f-links"><li><a href="shop.html">كل المنتجات</a></li>' + cats + "</ul></div>" +
           '<div><div class="f-title">المتجر</div><ul class="f-links"><li><a href="about.html">عن المناحل</a></li><li><a href="contact.html">تواصل معنا</a></li>' + legal + "</ul></div>" +
           '<div><div class="f-title">تواصل</div><ul class="f-contact">' +
-            "<li>" + I.pin + "<span>" + esc(S.address) + "</span></li>" +
+            "<li>" + I.pin + '<span><a class="f-map" href="' + esc(mapUrl()) + '" target="_blank" rel="noopener" aria-label="افتح موقع المعرض على الخريطة">' + esc(S.address) + "</a></span></li>" +
             "<li>" + I.phone + '<span><a href="tel:' + S.phones[0] + '" dir="ltr">' + S.phones[0] + "</a></span></li>" +
             "<li>" + I.phone + '<span><a href="tel:' + S.phones[1] + '" dir="ltr">' + S.phones[1] + "</a></span></li>" +
             "<li>" + I.mail + '<span><a href="mailto:' + S.email + '" dir="ltr">' + S.email + "</a></span></li>" +
@@ -172,6 +172,12 @@
   }
 
   function waLink(text) { return "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(text); }
+
+  /* رابط الخريطة: يُبنى من mapQuery في data.js (نص العنوان، بلا إحداثيات مخترعة) */
+  function mapUrl() {
+    var q = S.mapQuery || S.address || "";
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  }
 
   /* ---------------- عناصر مشتركة ---------------- */
   function placeholder(p, small) {
@@ -207,5 +213,5 @@
 
   window.APP = { addToCart: addToCart, setQty: setQty, removeItem: removeItem, cartLines: cartLines, cartTotal: cartTotal,
                  cartCount: cartCount, money: money, byId: byId, imgPath: imgPath, placeholder: placeholder,
-                 productCard: productCard, catName: catName, hasPrice: hasPrice, priceText: priceText, waLink: waLink, toast: toast, esc: esc, I: I, paintCount: paintCount, buildHeader: buildHeader, buildFooter: buildFooter };
+                 productCard: productCard, catName: catName, hasPrice: hasPrice, priceText: priceText, waLink: waLink, mapUrl: mapUrl, toast: toast, esc: esc, I: I, paintCount: paintCount, buildHeader: buildHeader, buildFooter: buildFooter };
 })();

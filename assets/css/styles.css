@@ -419,3 +419,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
   .grp-head h2{font-size:1rem}
   .grp-head span{font-size:.72rem}
 }
+
+/* ---------- رابط الموقع على الخريطة ---------- */
+.f-map{color:inherit;text-decoration:underline;text-decoration-color:rgba(230,195,127,.45);text-underline-offset:3px;transition:color .18s}
+.f-map:hover{color:var(--gold-l);text-decoration-color:var(--gold-l)}
+.addr-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(154,116,52,.45);text-underline-offset:3px}
+.addr-link:hover{color:var(--gold-d);text-decoration-color:var(--gold-d)}
