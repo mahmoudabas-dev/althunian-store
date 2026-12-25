@@ -452,3 +452,7 @@ picture{display:contents}
 
 /* footer logo subtitle needs lighter tone on the dark footer (7.77:1) */
 .site-footer .logo-sub{color:#b8a894}
+
+/* keep the footer credit line clear of the floating WhatsApp button */
+@media(min-width:901px){.f-bottom{padding-left:190px}}
+@media(max-width:900px){.site-footer .f-bottom{padding-bottom:72px}}
