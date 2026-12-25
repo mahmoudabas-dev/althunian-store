@@ -53,7 +53,7 @@
     var hero = A.byId("sider-saudi");
     if ($("#hero-shot") && hero) {
       $("#hero-shot").innerHTML =
-        '<img src="' + A.imgPath(hero) + '" alt="' + esc(hero.name) + '" width="1000" height="1000">' +
+        '<img src="' + A.imgPath(hero) + '" alt="' + esc(hero.name) + '" width="1000" height="1000" fetchpriority="high" decoding="async">' +
         '<span class="hero-tag">' + I.shield + " فحص مخبري لكل دفعة</span>" +
         '<div class="hero-price"><small>' + esc(hero.name) + " · " + esc(hero.weight) + "</small><b>" + money(hero.price) + "</b></div>" +
         '<span class="hero-note">' + I.check + " عبوة زجاجية محكمة</span>";
@@ -61,7 +61,7 @@
     if ($("#home-cats")) {
       $("#home-cats").innerHTML = C.map(function (c) {
         return '<a class="cat-card" href="' + A.catHref(c) + '">' +
-          '<img src="assets/img/products/' + c.img + '-card.jpg" alt="">' +
+          '<img src="assets/img/products/' + c.img + '-card.jpg" alt="' + esc(c.name) + '" width="520" height="520" loading="lazy" decoding="async">' +
           '<div class="cat-body"><h3>' + esc(c.name) + "</h3><p>" + esc(c.desc) + "</p>" +
           '<span class="go">تسوّق القسم ' + I.arrow + "</span></div></a>";
       }).join("");

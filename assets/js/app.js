@@ -191,7 +191,7 @@
   }
   function productCard(p) {
     var media = p.img
-      ? '<img src="' + imgPath(p, true) + '" alt="' + esc(p.name) + '" width="520" height="520">'
+      ? '<img src="' + imgPath(p, true) + '" alt="' + esc(p.name) + '" width="520" height="520" loading="lazy" decoding="async">'
       : placeholder(p);
     return '<article class="p-card">' +
       '<a class="p-media" href="' + pdpHref(p) + '">' + media +
