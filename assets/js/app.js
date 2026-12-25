@@ -158,6 +158,7 @@
         "</div>" +
         '<div class="f-bottom"><span>© ' + new Date().getFullYear() + " " + esc(S.brand) + " — جميع الحقوق محفوظة.</span>" +
           '<span class="f-pay"><span>مدى</span><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>الدفع عند الاستلام</span></span>' +
+          '<span class="f-credit">Designed by <b>TED WEB</b></span>' +
         "</div>" +
       "</div></footer>";
   }

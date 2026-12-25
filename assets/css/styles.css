@@ -432,3 +432,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
   body[data-page="category"] .fab{display:none}
   .fab{bottom:16px;left:14px;padding:10px 14px;font-size:.82rem}
 }
+
+/* ---------- توقيع التصميم ---------- */
+.f-credit{font-size:.72rem;letter-spacing:.02em;color:rgba(239,227,206,.42);white-space:nowrap}
+.f-credit b{font-weight:600;color:rgba(239,227,206,.62);letter-spacing:.06em}
+.f-credit:hover b{color:var(--gold-l)}
