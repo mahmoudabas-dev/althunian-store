@@ -6,7 +6,7 @@
   --ink-2:#4d3f34;
   --muted:#6f6052;
   --gold:#b5842f;
-  --gold-d:#8d6520;
+  --gold-d:#7f5a19;
   --gold-l:#e6c37f;
   --cream:#fbf6ec;
   --cream-2:#f5ecdb;
@@ -57,7 +57,7 @@ ul{margin:0;padding:0;list-style:none}
 .btn-dark{background:var(--ink);color:var(--cream)}
 .btn-ghost{background:var(--white);border-color:var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold-d)}
-.btn-wa{background:#1f9d55;color:#fff;box-shadow:0 6px 18px rgba(31,157,85,.25)}
+.btn-wa{background:#17864a;color:#fff;box-shadow:0 6px 18px rgba(23,134,74,.25)}
 .btn-block{width:100%}
 .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 
@@ -81,7 +81,7 @@ ul{margin:0;padding:0;list-style:none}
 .header-actions{display:flex;align-items:center;gap:10px}
 .icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--white);cursor:pointer;transition:border-color .15s,color .15s}
 .icon-btn:hover{border-color:var(--gold);color:var(--gold-d)}
-.cart-count{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;border-radius:999px;background:var(--gold);color:#fff;font-size:.7rem;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 5px}
+.cart-count{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;border-radius:999px;background:var(--gold-d);color:#fff;font-size:.7rem;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 5px}
 .cart-count.on{display:inline-flex}
 .burger{display:none}
 
@@ -449,3 +449,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 
 /* ---------- WebP مع بديل JPG ---------- */
 picture{display:contents}
+
+/* footer logo subtitle needs lighter tone on the dark footer (7.77:1) */
+.site-footer .logo-sub{color:#b8a894}
