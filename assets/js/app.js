@@ -93,10 +93,10 @@
   var NAV = [
     { href: "index.html", label: "الرئيسية", page: "home" },
     { href: "shop.html", label: "المتجر", page: "shop" },
-    { href: "category.html?c=saudi-honey", label: "العسل السعودي", page: "saudi-honey" },
-    { href: "category.html?c=blends", label: "الخلطات", page: "blends" },
-    { href: "category.html?c=hive", label: "منتجات الخلية", page: "hive" },
-    { href: "category.html?c=pantry", label: "المؤونة", page: "pantry" },
+    { href: "category-saudi-honey.html", label: "العسل السعودي", page: "saudi-honey" },
+    { href: "category-blends.html", label: "الخلطات", page: "blends" },
+    { href: "category-hive.html", label: "منتجات الخلية", page: "hive" },
+    { href: "category-pantry.html", label: "المؤونة", page: "pantry" },
     { href: "about.html", label: "عن المناحل", page: "about" },
     { href: "contact.html", label: "تواصل", page: "contact" }
   ];
@@ -105,7 +105,7 @@
   function buildHeader() {
     var host = $("#site-header"); if (!host) return;
     var nav = NAV.map(function (n) {
-      var cur = (n.page === pageKey || (pageKey === "category" && location.search.indexOf("c=" + n.page) > -1)) ? ' aria-current="page"' : "";
+      var cur = (n.page === pageKey || (pageKey === "category" && (document.body.dataset.id || "") === n.page)) ? ' aria-current="page"' : "";
       return '<a href="' + n.href + '"' + cur + '>' + n.label + "</a>";
     }).join("");
     host.innerHTML =
@@ -135,7 +135,7 @@
 
   function buildFooter() {
     var host = $("#site-footer"); if (!host) return;
-    var cats = C.map(function (c) { return '<li><a href="category.html?c=' + c.id + '">' + esc(c.name) + "</a></li>"; }).join("");
+    var cats = C.map(function (c) { return '<li><a href="' + catHref(c) + '">' + esc(c.name) + "</a></li>"; }).join("");
     var legal = [
       ["shipping.html", "الشحن والتوصيل"], ["returns.html", "الاستبدال والإرجاع"],
       ["privacy.html", "سياسة الخصوصية"], ["terms.html", "الشروط والأحكام"], ["faq.html", "الأسئلة الشائعة"]
@@ -173,6 +173,10 @@
 
   function waLink(text) { return "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(text); }
 
+  /* روابط ثابتة (تُولَّد صفحاتها مسبقًا) — تعمل بلا JavaScript وللزواحف */
+  function pdpHref(p) { return "product-" + (p && p.id ? p.id : p) + ".html"; }
+  function catHref(c) { return "category-" + (c && c.id ? c.id : c) + ".html"; }
+
   /* رابط الخريطة: يُبنى من mapQuery في data.js (نص العنوان، بلا إحداثيات مخترعة) */
   function mapUrl() {
     var q = S.mapQuery || S.address || "";
@@ -189,10 +193,10 @@
       ? '<img src="' + imgPath(p, true) + '" alt="' + esc(p.name) + '" width="520" height="520">'
       : placeholder(p);
     return '<article class="p-card">' +
-      '<a class="p-media" href="product.html?id=' + p.id + '">' + media +
+      '<a class="p-media" href="' + pdpHref(p) + '">' + media +
         (p.soldOut ? '<span class="p-badge out">نفدت الكمية</span>' : "") + "</a>" +
       '<div class="p-body"><span class="p-cat">' + esc(p.brand && p.brand !== p.name ? p.brand : catName(p.cat)) + "</span>" +
-        '<h3 class="p-title"><a href="product.html?id=' + p.id + '">' + esc(p.name) + "</a></h3>" +
+        '<h3 class="p-title"><a href="' + pdpHref(p) + '">' + esc(p.name) + "</a></h3>" +
         '<div class="p-foot"><span class="p-price"><b' + (hasPrice(p) ? "" : ' class="ask"') + ">" + esc(priceText(p)) + "</b><small>" + esc(p.weight) + "</small></span>" +
         (p.soldOut
           ? '<span class="p-out">غير متوفر</span>'
@@ -213,5 +217,5 @@
 
   window.APP = { addToCart: addToCart, setQty: setQty, removeItem: removeItem, cartLines: cartLines, cartTotal: cartTotal,
                  cartCount: cartCount, money: money, byId: byId, imgPath: imgPath, placeholder: placeholder,
-                 productCard: productCard, catName: catName, hasPrice: hasPrice, priceText: priceText, waLink: waLink, mapUrl: mapUrl, toast: toast, esc: esc, I: I, paintCount: paintCount, buildHeader: buildHeader, buildFooter: buildFooter };
+                 productCard: productCard, catName: catName, hasPrice: hasPrice, priceText: priceText, waLink: waLink, mapUrl: mapUrl, pdpHref: pdpHref, catHref: catHref, toast: toast, esc: esc, I: I, paintCount: paintCount, buildHeader: buildHeader, buildFooter: buildFooter };
 })();

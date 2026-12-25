@@ -60,7 +60,7 @@
     }
     if ($("#home-cats")) {
       $("#home-cats").innerHTML = C.map(function (c) {
-        return '<a class="cat-card" href="category.html?c=' + c.id + '">' +
+        return '<a class="cat-card" href="' + A.catHref(c) + '">' +
           '<img src="assets/img/products/' + c.img + '-card.jpg" alt="">' +
           '<div class="cat-body"><h3>' + esc(c.name) + "</h3><p>" + esc(c.desc) + "</p>" +
           '<span class="go">تسوّق القسم ' + I.arrow + "</span></div></a>";
@@ -110,7 +110,7 @@
 
   /* ---------------- صفحة القسم ---------------- */
   if (page === "category") {
-    var id = new URLSearchParams(location.search).get("c") || C[0].id;
+    var id = new URLSearchParams(location.search).get("c") || document.body.dataset.id || C[0].id;
     var cat = C.filter(function (c) { return c.id === id; })[0] || C[0];
     var list = P.filter(function (p) { return p.cat === cat.id; });
     document.title = cat.name + " | " + S.brand;
@@ -121,14 +121,14 @@
     paintGrid($("#cat-grid"), list, cat, '<div class="empty" style="grid-column:1/-1">' + I.leaf + "<p>لا توجد منتجات في هذا القسم بعد.</p></div>");
     if ($("#cat-other")) {
       $("#cat-other").innerHTML = C.filter(function (c) { return c.id !== cat.id; }).map(function (c) {
-        return '<a class="chip" href="category.html?c=' + c.id + '">' + esc(c.name) + "</a>";
+        return '<a class="chip" href="' + A.catHref(c) + '">' + esc(c.name) + "</a>";
       }).join("");
     }
   }
 
   /* ---------------- صفحة المنتج ---------------- */
   if (page === "product") {
-    var pid = new URLSearchParams(location.search).get("id");
+    var pid = new URLSearchParams(location.search).get("id") || document.body.dataset.id;
     var p = A.byId(pid) || P[0];
     document.title = p.name + " | " + S.brand;
     var media = p.img
@@ -144,7 +144,7 @@
     if (head) head.innerHTML =
       '<div class="container"><nav class="crumbs" aria-label="مسار التنقل">' +
         '<a href="index.html">الرئيسية</a><span class="sep">/</span><a href="shop.html">المتجر</a><span class="sep">/</span>' +
-        '<a href="category.html?c=' + p.cat + '">' + esc(A.catName(p.cat)) + '</a><span class="sep">/</span><span>' + esc(p.name) + "</span></nav></div>";
+        '<a href="' + A.catHref(p.cat) + '">' + esc(A.catName(p.cat)) + '</a><span class="sep">/</span><span>' + esc(p.name) + "</span></nav></div>";
     var root = $("#pdp");
     if (root) root.innerHTML =
       '<div class="pdp-media">' + media + "</div>" +
