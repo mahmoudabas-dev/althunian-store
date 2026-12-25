@@ -110,11 +110,6 @@
       return '<a href="' + n.href + '"' + cur + '>' + n.label + "</a>";
     }).join("");
     host.innerHTML =
-      '<div class="announce"><div class="container">' +
-        '<span>' + I.shield + " شهادتا ISO 22000 و ISO 9001</span><span class=\"dot\"></span>" +
-        "<span>" + I.flask + " فحص مخبري لكل دفعة</span><span class=\"dot\"></span>" +
-        "<span>" + I.truck + " توصيل داخل المملكة العربية السعودية</span>" +
-      "</div></div>" +
       '<header class="site-header"><div class="container header-in">' +
         '<a class="logo" href="index.html" aria-label="' + esc(S.brand) + ' — الصفحة الرئيسية">' + LOGO +
           '<span class="logo-text"><span class="logo-name">' + esc(S.brand) + '</span><span class="logo-sub">' + esc(S.brandEn) + "</span></span></a>" +

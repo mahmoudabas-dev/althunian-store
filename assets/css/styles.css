@@ -62,10 +62,6 @@ ul{margin:0;padding:0;list-style:none}
 .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 
 /* ---------- شريط الإعلان ---------- */
-.announce{background:var(--ink);color:#f3e6cd;font-size:.83rem;letter-spacing:.01em}
-.announce .container{display:flex;align-items:center;justify-content:center;gap:18px;min-height:38px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px;text-align:center}
-.announce span{display:inline-flex;align-items:center;gap:7px;opacity:.92}
-.announce .dot{width:5px;height:5px;border-radius:50%;background:var(--gold-l);opacity:.7}
 
 /* ---------- الهيدر ---------- */
 .site-header{position:sticky;top:0;z-index:90;background:rgba(251,246,236,.92);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
@@ -383,7 +379,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
   .p-add{width:36px;height:36px}
   .container{padding:0 16px}
   .hero-cta .btn{flex:1}
-  .announce{font-size:.74rem}
   .f-grid{grid-template-columns:1fr;gap:26px}
   .cart-row{grid-template-columns:64px minmax(0,1fr) auto 32px;gap:10px;padding:12px}
   .cart-row img,.cart-row .ph{width:64px;height:64px}

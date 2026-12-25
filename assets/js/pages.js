@@ -173,7 +173,6 @@
         "</div>" +
         '<p class="pdp-ship">' + I.truck + " " + esc(S.shippingNote) + "</p>" +
         '<ul class="pdp-trust">' +
-          "<li>" + I.shield + " شهادتا ISO 22000 و ISO 9001</li>" +
           "<li>" + I.flask + " فحص مخبري لكل دفعة</li>" +
           "<li>" + I.truck + " توصيل داخل المملكة</li>" +
           "<li>" + I.leaf + " عبوة زجاجية تحفظ الجودة</li>" +
