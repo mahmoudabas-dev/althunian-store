@@ -255,12 +255,13 @@
           '<div class="sum-row"><span>التوصيل</span><span>يُحدَّد عند التأكيد</span></div>' +
           '<div class="sum-row total"><span>الإجمالي</span><span>' + money(total) + "</span></div>" +
           '<div class="hint">' + esc(S.vatNote) + "</div>" +
+          '<p class="hint" style="margin-top:8px">لا يتم الدفع على الموقع. يُرسل الطلب عبر واتساب لمراجعة التفاصيل والتأكيد، ثم يُتَّفق على طريقة الدفع والتوصيل.</p>' +
           '<a class="btn btn-wa btn-block" id="checkout">' + I.wa + " إتمام الطلب عبر واتساب</a>" +
           '<a class="btn btn-ghost btn-block" href="shop.html" style="margin-top:8px">متابعة التسوق</a>' +
         "</div>" +
         '<div class="checkout-form" style="grid-column:1/-1">' +
           '<h2 style="font-size:1.25rem;margin-bottom:6px">بيانات التوصيل</h2>' +
-          '<p style="font-size:.88rem;color:var(--muted);margin-bottom:14px">نرسل الطلب عبر واتساب مع بياناتك، ويؤكّد الفريق السعر النهائي وخيار التوصيل.</p>' +
+          '<p style="font-size:.88rem;color:var(--muted);margin-bottom:14px">نرسل الطلب عبر واتساب مع بياناتك، ويؤكّد الفريق السعر النهائي وخيار التوصيل. لا يُخصم أي مبلغ الآن.</p>' +
           '<div class="form-grid">' +
             field("name", "الاسم الكامل", "text", "مثال: محمد العتيبي") +
             field("phone", "رقم الجوال", "tel", "05XXXXXXXX") +

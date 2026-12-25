@@ -425,3 +425,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 .f-map:hover{color:var(--gold-l);text-decoration-color:var(--gold-l)}
 .addr-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(154,116,52,.45);text-underline-offset:3px}
 .addr-link:hover{color:var(--gold-d);text-decoration-color:var(--gold-d)}
+
+/* ---------- الجوال: لا عنصر ثابت يغطي أزرار البطاقات ---------- */
+@media (max-width:640px){
+  body[data-page="shop"] .fab,
+  body[data-page="category"] .fab{display:none}
+  .fab{bottom:16px;left:14px;padding:10px 14px;font-size:.82rem}
+}
